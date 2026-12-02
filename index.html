@@ -54,6 +54,10 @@ h1{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.15;ma
 .chip{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 14px var(--body);padding:8px 14px;border-radius:999px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--surface);color:var(--ink);border:2px solid var(--sea);padding:7px 13px;font-weight:600}
 .chip:focus-visible,.card:focus-visible,.btn:focus-visible,.back:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--line);border-radius:12px;padding:4px;margin:0 0 12px}
+.seg a{display:block;text-align:center;padding:9px 8px;border-radius:9px;color:var(--ink);text-decoration:none;font:600 14.5px var(--body)}
+.seg a[aria-current="page"]{background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.seg a:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
 .count{font-size:13px;color:var(--muted);margin:0 0 10px}
 .list{display:grid;gap:14px}
 .card{display:grid;grid-template-columns:104px 1fr;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0;width:100%}
@@ -192,7 +196,7 @@ const P=[
   facts:[["Площ","38 м²"],["Вид","двоен гараж за 2 коли"],["Врати","2 автоматични, всяка кола влиза самостоятелно"],["Достъп","с асансьорна платформа"]],
   pts:["Две коли с отделни входове","На 3 минути пеша от Морската градина и Делфинариума","Близо до базар Чайка"],
   note:null},
- {id:"p030",no:"030",photos:3,short:"Пчелина",kind:"plot",type:"Парцел с панорама към залива",rooms:"929 м²",place:"м-т Пчелина · до ул. „Прилеп“",area:"929 м²",price:"149 000 €",priceNote:"160 €/м²",status:"plot",
+ {id:"p030",no:"030",biz:"plot",photos:3,short:"Пчелина",kind:"plot",type:"Парцел с панорама към залива",rooms:"929 м²",place:"м-т Пчелина · до ул. „Прилеп“",area:"929 м²",price:"149 000 €",priceNote:"160 €/м²",status:"plot",
   facts:[["Площ","929 м²"],["Статут","урегулиран поземлен имот"],["Кинт","1,1"],["Плътност","до 40%"],["РЗП","до около 1000 м²"],["Гледка","към града и залива, от 2 етаж"],["Достъп","пътека 1 м, пътят предстои да се уреди"],["Ток","партида"],["Вода","партида и кладенец"],["Канализация","на улицата"],["Постройка","вила, 2 нива по 35 м², негодна за живеене"]],
   pts:["Панорама към града и Варненския залив от втори етаж","Партиди за ток и вода, кладенец и стара вила в парцела","За семейна къща или малка жилищна сграда"],
   note:"Регулацията още не е приложена: сега до парцела води пътека, широка 1 м, а пътят предстои да се уреди. Преди решение провери с мен какво остава да се направи."},
@@ -208,7 +212,7 @@ const P=[
   facts:[["Дневна с кухня","19,2 м²"],["Спалня","11 м²"],["Баня","1, с тоалетна"],["Двор","10 м², самостоятелен"],["Склад","0,7 м²"],["Застроена","45,6 м²"],["С общите части","60,54 м²"],["Етаж","партер, 1 от 4"],["Изложение","Изток-югоизток"],["Асансьор","Да"],["Етап","пред Акт 16"],["Завършване","2026"],["Състояние","БДС"],["Паркомясто","Подземно, срещу доплащане"]],
   pts:["Собствен двор от 10 м²","Може да се обедини със съседния апартамент в по-голямо жилище","Затворен комплекс, Морската градина на пешеходно разстояние"],
   note:null},
- {id:"p023",no:"023",finish:"БДС",photos:6,short:"Чайка",kind:"apt",type:"Двустаен до Морската градина",rooms:"2 стаи",place:"Чайка · до ДКЦ Чайка",area:"72,55 м²",price:"195 000 €",priceNote:"2 688 €/м²",status:"new",
+ {id:"p023",no:"023",biz:"office",finish:"БДС",photos:6,short:"Чайка",kind:"apt",type:"Двустаен до Морската градина",rooms:"2 стаи",place:"Чайка · до ДКЦ Чайка",area:"72,55 м²",price:"195 000 €",priceNote:"2 688 €/м²",status:"new",
   facts:[["Дневна с кухня","27,9 м²"],["Спалня","13,1 м²"],["Баня","1, с тоалетна"],["Тераса","6,3 м²"],["Килер","0,9 м²"],["Застроена","59,88 м²"],["С общите части","72,55 м²"],["Етаж","2 от 17"],["Асансьори","3"],["Завършване","2026"],["Състояние","БДС"],["Паркомясто","Възможно, подземно"]],
   pts:["Дневна с кухня близо 28 м²","На 3 минути пеша от Морската градина и Делфинариума","Сграда с фасада от естествен камък, 2 стълбища и 3 асансьора"],
   note:"Обектът е със статут на офис. Преди решение провери с мен условията за банков кредит и адресна регистрация."},
@@ -216,7 +220,7 @@ const P=[
   facts:[["Дневна с кухня","25,2 м²"],["Спални","13,6 и 13,1 м²"],["Бани","2, с тоалетни"],["Тераса","8,1 м²"],["Склад","1,1 м²"],["Застроена","90,1 м²"],["С общите части","109 м²"],["Етаж","5 от 9"],["Изложение","Изток-североизток"],["Асансьор","Да"],["Етап","Акт 14"],["Завършване","2026"],["Състояние","БДС"],["Паркомясто","Възможно, подземно"]],
   pts:["Панорама към морето и града от терасата","Спалня със собствена баня","Близо до университетите и болницата, удобно и за отдаване"],
   note:null},
- {id:"p021",no:"021",photos:4,short:"Прибой",kind:"plot",type:"Парцел на 200 м от морето",rooms:"863 м²",place:"м-т Прибой (Мимишона) · над плаж „Фичоза“",area:"863 м²",price:"53 000 €",priceNote:"61 €/м²",status:"plot",
+ {id:"p021",no:"021",biz:"plot",photos:4,short:"Прибой",kind:"plot",type:"Парцел на 200 м от морето",rooms:"863 м²",place:"м-т Прибой (Мимишона) · над плаж „Фичоза“",area:"863 м²",price:"53 000 €",priceNote:"61 €/м²",status:"plot",
   facts:[["Площ","863 м²"],["Територия","урбанизирана, с ПУП"],["Терен","равен, правилна форма"],["Плътност","до 40%"],["Кинт","до 1,2"],["Височина","до 10 м, 3 етажа"],["Озеленяване","мин. 40%"],["Достъп","асфалтов"]],
   pts:["На около 200 м от морето, над плаж „Фичоза“","За семейна къща или малка жилищна сграда","До главния път към Ракитника, 12 минути до центъра"],
   note:null},
@@ -244,11 +248,11 @@ const P=[
   facts:[["Дневна с кухня","22,4 м²"],["Спалня","14,7 м²"],["Баня","1, с тоалетна"],["Балкон","2,8 м²"],["Склад","1,3 м²"],["Застроена","61,7 м²"],["С общите части","73 м²"],["Етаж","2 от 4"],["Асансьор","Да"],["Достъп","контролиран"],["Завършване","2026"],["Състояние","БДС"],["Паркомясто","Възможно, подземно"]],
   pts:["Затворен комплекс с озеленяване и контролиран достъп","Гранит в общите части, фасада с клинкер","Морската градина на пешеходно разстояние"],
   note:null},
- {id:"p014",no:"014",finish:"БДС",photos:5,short:"Чайка",kind:"apt",type:"Двустаен с просторна дневна",rooms:"2 стаи",place:"Чайка · до ДКЦ Чайка",area:"69,86 м²",price:"185 000 €",priceNote:"2 648 €/м²",status:"new",
+ {id:"p014",no:"014",biz:"office",finish:"БДС",photos:5,short:"Чайка",kind:"apt",type:"Двустаен с просторна дневна",rooms:"2 стаи",place:"Чайка · до ДКЦ Чайка",area:"69,86 м²",price:"185 000 €",priceNote:"2 648 €/м²",status:"new",
   facts:[["Дневна с кухня","26,2 м²"],["Спалня","12,2 м²"],["Баня","1, с тоалетна"],["Тераса","5,3 м²"],["Застроена","57,64 м²"],["С общите части","69,86 м²"],["Етаж","2 от 17"],["Асансьори","3"],["Завършване","2026"],["Състояние","БДС"],["Паркомясто","Възможно, подземно"]],
   pts:["На 3 минути пеша от Морската градина и Делфинариума","Сграда с фасада от естествен камък, 2 стълбища и 3 асансьора"],
   note:"Обектът е със статут на офис. Преди решение провери с мен условията за банков кредит и адресна регистрация."},
- {id:"p013",no:"013",finish:"БДС",photos:4,short:"Чайка",kind:"apt",type:"Тристаен, ново строителство",rooms:"3 стаи",place:"Чайка · до ДКЦ Чайка",area:"89,23 м²",price:"225 000 €",priceNote:"2 522 €/м²",status:"new",
+ {id:"p013",no:"013",biz:"office",finish:"БДС",photos:4,short:"Чайка",kind:"apt",type:"Тристаен, ново строителство",rooms:"3 стаи",place:"Чайка · до ДКЦ Чайка",area:"89,23 м²",price:"225 000 €",priceNote:"2 522 €/м²",status:"new",
   facts:[["Дневна с кухня","23,4 м²"],["Спални","11,2 и 10,9 м²"],["Баня","1, с тоалетна"],["Килер","0,9 м²"],["Тераса","6,5 м²"],["Застроена","74,06 м²"],["С общите части","89,23 м²"],["Етаж","2 от 17"],["Асансьори","3"],["Завършване","2026"],["Състояние","БДС"],["Паркомясто","Възможно, подземно"]],
   pts:["На 3 минути пеша от Морската градина и Делфинариума","Сграда с фасада от естествен камък, 2 стълбища и 3 асансьора"],
   note:"Обектът е със статут на офис. Преди решение провери с мен условията за банков кредит и адресна регистрация."},
@@ -268,7 +272,7 @@ const P=[
   facts:[["Площ по НА","60,18 м²"],["Реална площ","около 70 м², с усвоена тераса"],["Етаж","3 от 4, над магазини"],["Изложение","Юг"],["Строителство","Тухла"],["Асансьор","Няма"],["Обзавеждане","Остава"],["Изба","14,68 м²"]],
   pts:["Цялостен ремонт и обзавеждане в много добро състояние, не изисква вложения","Свободен веднага, без наемател","Дневна с трапезария и кухня, спалня, отделна гардеробна, баня с WC","До паркинга на Общината, в самия център","Ключ в агенцията, оглед по всяко време"],
   note:null},
- {id:"p008",no:"008",finish:"БДС",photos:6,short:"Чайка",kind:"apt",type:"Двустаен, ново строителство",rooms:"2 стаи",place:"Чайка · до ДКЦ Чайка",area:"55 м²",price:"159 000 €",priceNote:"2 891 €/м²",status:"new",
+ {id:"p008",no:"008",biz:"office",finish:"БДС",photos:6,short:"Чайка",kind:"apt",type:"Двустаен, ново строителство",rooms:"2 стаи",place:"Чайка · до ДКЦ Чайка",area:"55 м²",price:"159 000 €",priceNote:"2 891 €/м²",status:"new",
   facts:[["Дневна с кухня","16,3 м²"],["Спалня","10,5 м²"],["Баня","1, с тоалетна"],["Тераса","5,8 м²"],["Застроена","47,01 м²"],["С общите части","55 м²"],["Етаж","2 от 17"],["Изложение","Запад"],["Асансьори","3"],["Завършване","2027"],["Състояние","БДС"],["Паркомясто","Възможно, подземно"]],
   pts:["На 3 минути пеша от Морската градина и Делфинариума","Сграда с фасада от естествен камък, 2 стълбища и 3 асансьора"],
   note:"Обектът е със статут на офис. Преди решение провери с мен условията за банков кредит и адресна регистрация."},
@@ -287,6 +291,10 @@ const P=[
 ];
 const STATUS={plot:["Парцел",""],garage:["Гараж",""],ready:["Готов за живеене",""],new:["Ново строителство","new"],repair:["За ремонт","repair"]};
 const FILTERS=[["all","Всички"],["apt","Апартаменти"],["house","Къщи"],["plot","Парцели"],["garage","Гаражи"],["ready","Готови за живеене"],["new","Ново строителство"]];
+const BIZ={office:"Офиси",hotel:"Хотели",industrial:"Промишлени",venue:"Заведения",plot:"Парцели за сгради"};
+const BIZPILL={office:"Статут офис",hotel:"Хотел",industrial:"Промишлен",venue:"Заведение",plot:"За жилищна сграда"};
+const inHome=p=>!p.biz||p.biz==="office"||p.biz==="plot";
+let section="home",bizFilter="all";
 let filter="all";
 try{filter=localStorage.getItem("zh-filter")||"all"}catch(e){}
 const app=document.getElementById("app");
@@ -297,17 +305,21 @@ const tileClass=p=>p.kind==="house"?"t-house":p.kind==="old"?"t-old":"t-apt";
 const img=(p,i)=>`images/${p.no}/${String(i).padStart(2,"0")}.jpg`;
 const tileStyle=p=>p.photos?` photo" style="background-image:url('${img(p,1)}')`:"";
 const title=p=>esc(p.type)+(p.other?" *":"");
-const pills=p=>{const s=STATUS[p.status];return `<span class="pills"><span class="pill ${s[1]}">${s[0]}</span>${p.finish?`<span class="pill">${esc(p.finish)}</span>`:""}</span>`};
+const pills=(p,biz)=>{const s=STATUS[p.status];return `<span class="pills">${biz&&p.biz?`<span class="pill">${BIZPILL[p.biz]}</span>`:""}<span class="pill ${s[1]}">${s[0]}</span>${p.finish?`<span class="pill">${esc(p.finish)}</span>`:""}</span>`};
 const priceHtml=(p,cls)=>p.price?`<span class="${cls}">${esc(p.price)}</span>`:`<span class="${cls} ask">Цена при запитване</span>`;
 function list(){
-  const V=P.filter(p=>!p.hidden),items=V.filter(match);
-  app.innerHTML=`<header><div class="htext"><span class="eyebrow">Варна и региона · ${V.length} имота</span><h1>Открий своя дом</h1></div><a class="brandlink" href="#" aria-label="Към началото"><img class="brand" src="brand/logo-small.png" alt="Ник Капитанов · имоти" width="96" height="55"></a><p class="lede">Подбрани имоти за собствен дом или за отдаване под наем. Докосни имот за подробности.</p></header>
-  <div class="chips" role="group" aria-label="Филтър">${FILTERS.map(([k,l])=>`<button class="chip" type="button" data-f="${k}" aria-pressed="${k===filter}">${l}</button>`).join("")}</div>
+  const biz=section==="biz",V=P.filter(p=>!p.hidden&&(biz?p.biz:inHome(p)));
+  const F=biz?[["all","Всички"],...Object.entries(BIZ).filter(([k])=>V.some(p=>p.biz===k))]:FILTERS;
+  if(biz&&!F.some(([k])=>k===bizFilter))bizFilter="all";
+  const cur=biz?bizFilter:filter,items=V.filter(p=>biz?(bizFilter==="all"||p.biz===bizFilter):match(p));
+  app.innerHTML=`<header><div class="htext"><span class="eyebrow">Варна и региона · ${V.length} ${biz?"обекта":"имота"}</span><h1>${biz?"Имоти за бизнес":"Открий своя дом"}</h1></div><a class="brandlink" href="#" aria-label="Към началото"><img class="brand" src="brand/logo-small.png" alt="Ник Капитанов · имоти" width="96" height="55"></a><p class="lede">${biz?"Офиси, хотели, производствени и търговски обекти и парцели за жилищни сгради. Докосни имот за подробности.":"Подбрани имоти за собствен дом или за отдаване под наем. Докосни имот за подробности."}</p></header>
+  <nav class="seg" aria-label="Раздел"><a href="#" ${biz?"":'aria-current="page"'}>Жилища</a><a href="#biz" ${biz?'aria-current="page"':""}>Бизнес</a></nav>
+  <div class="chips" role="group" aria-label="Филтър">${F.map(([k,l])=>`<button class="chip" type="button" data-f="${k}" aria-pressed="${k===cur}">${l}</button>`).join("")}</div>
   <p class="count">${items.length===V.length?"Показани всички":"Показани "+items.length+" от "+V.length}</p>
   <div class="list">${items.map(p=>{const s=STATUS[p.status];return `<button class="card" type="button" data-id="${p.id}">
     <div class="tile ${tileClass(p)}${tileStyle(p)}"><span class="no">${esc(p.short)}</span><span class="rooms">№ ${p.no}</span></div>
     <div class="cbody"><span class="ctitle">${title(p)}</span><span class="cplace">${esc(p.place)}</span><span class="cmeta">${esc(p.area)}</span>
-    <div class="crow">${priceHtml(p,"price")}${pills(p)}</div></div></button>`}).join("")||'<p class="count">Няма имоти в този филтър.</p>'}</div>
+    <div class="crow">${priceHtml(p,"price")}${pills(p,biz)}</div></div></button>`}).join("")||'<p class="count">Няма имоти в този филтър.</p>'}</div>
   <section class="about" id="about">
     <div class="about-head"><img src="brand/nik.jpg?v=2" alt="Ник Капитанов" width="84" height="84" loading="lazy"><div><h2>Ник Капитанов</h2><div class="role">Брокер на имоти · ЕРА Вива, Варна</div></div></div>
     <p>26 години продавам неща, за които хората мислят дълго: автомобили, луксозни бизнес подаръци, а последните две години жилища. Научих, че такава покупка се решава с доверие, а то се гради с постоянство.</p>
@@ -326,7 +338,7 @@ function list(){
       <a href="https://www.google.com/maps/search/?api=1&query=%D0%95%D0%A0%D0%90%20%D0%92%D0%B8%D0%B2%D0%B0%2C%20%D1%83%D0%BB.%20%D0%94%D0%B8%D0%BC%D0%B8%D1%82%D1%8A%D1%80%20%D0%98%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC%D0%BE%D0%B2%2017%2C%20%D0%92%D0%B0%D1%80%D0%BD%D0%B0" target="_blank" rel="noopener"><span>Офис</span>ЕРА Вива, ул. Димитър Икономов 17</a>
     </div>
   </section>`;
-  app.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const x=app.querySelector(".chips").scrollLeft;filter=b.dataset.f;try{localStorage.setItem("zh-filter",filter)}catch(e){}list();app.querySelector(".chips").scrollLeft=x});
+  app.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const x=app.querySelector(".chips").scrollLeft;if(biz)bizFilter=b.dataset.f;else{filter=b.dataset.f;try{localStorage.setItem("zh-filter",filter)}catch(e){}}list();app.querySelector(".chips").scrollLeft=x});
   app.querySelectorAll(".card").forEach(c=>c.onclick=()=>{location.hash=c.dataset.id});
 }
 function detail(p){
@@ -341,7 +353,7 @@ function detail(p){
   <p class="count">Още снимки и оглед: обади се или пиши във Viber.</p>
   <button class="btn share" type="button" id="share">Сподели имота</button>
   </article>`;
-  document.getElementById("back").onclick=()=>{history.length>1&&location.hash?(location.hash=""):list()};
+  document.getElementById("back").onclick=()=>{location.hash=section==="biz"?"biz":""};
   const sh=document.getElementById("share");
   sh.onclick=async()=>{const url="https://n-kapitanov.github.io/properties/"+p.no+"/";
     if(navigator.share){try{await navigator.share({title:p.type+" · "+p.short,url});return}catch(e){if(e&&e.name==="AbortError")return}}
@@ -380,7 +392,7 @@ document.getElementById("lb-close").onclick=()=>closeLB(false);
 window.addEventListener("popstate",()=>closeLB(true));
 document.addEventListener("keydown",e=>{if(!lbOpen)return;if(e.key==="Escape")closeLB(false);if(e.key==="ArrowRight")lbn.click();if(e.key==="ArrowLeft")lbp.click()});
 window.addEventListener("resize",()=>{if(lbOpen)lbUpd()});
-function route(){const h=location.hash.slice(1),p=P.find(x=>x.id===h);if(p)detail(p);else{list();const a=h==="about"&&document.getElementById("about");a?a.scrollIntoView():window.scrollTo(0,0)}}
+function route(){const h=location.hash.slice(1),p=P.find(x=>x.id===h);if(p){if(p.biz&&!inHome(p))section="biz";detail(p)}else{section=h==="biz"?"biz":h==="about"?section:"home";list();const a=h==="about"&&document.getElementById("about");a?a.scrollIntoView():window.scrollTo(0,0)}}
 document.getElementById("who").onclick=()=>{if(location.hash==="#about"){const a=document.getElementById("about");a&&a.scrollIntoView({behavior:"smooth"})}else location.hash="about"};
 window.addEventListener("hashchange",route);route();
 </script>
