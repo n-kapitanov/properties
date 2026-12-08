@@ -54,7 +54,7 @@ h1{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.15;ma
 .chip{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 14px var(--body);padding:8px 14px;border-radius:999px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--surface);color:var(--ink);border:2px solid var(--sea);padding:7px 13px;font-weight:600}
 .chip:focus-visible,.card:focus-visible,.btn:focus-visible,.back:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--line);border-radius:12px;padding:4px;margin:0 0 12px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);border-radius:12px;padding:4px;margin:0 0 12px}
 .seg a{display:block;text-align:center;padding:9px 8px;border-radius:9px;color:var(--ink);text-decoration:none;font:600 14.5px var(--body)}
 .seg a[aria-current="page"]{background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .seg a:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
@@ -150,6 +150,13 @@ ul.pts{margin:0;padding-left:18px;display:grid;gap:6px}
 .contacts a span{color:var(--muted);font-size:12.5px;min-width:64px}
 .who b{cursor:pointer}
 footer{color:var(--muted);font-size:12.5px;margin-top:28px}
+.wgroup{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;display:grid;gap:10px}
+.wgroup h2{font-family:var(--display);font-weight:400;font-size:20px;line-height:1.2;margin:0}
+.witems{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.witems li{border-left:2px solid var(--sea);padding:2px 0 2px 12px;display:grid;gap:2px}
+.witems b{font-weight:600}
+.witems span{color:var(--muted);font-size:13.5px}
+.wcta{justify-self:start;color:var(--ink);font:600 14px var(--body);text-decoration:none;border-bottom:1px solid var(--sea);padding-bottom:1px}
 @media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:active{transform:scale(.99)}}
 </style>
 </head>
@@ -289,6 +296,35 @@ const P=[
   pts:["Ъглов парцел с лице към две улици, асфалтов достъп","Масивна къща, навес около 100 м², два кладенеца и резервоар 30 м³","Около 2 км до АМ „Хемус“","Място за градина, басейн или собствено стопанство"],
   note:"Къщата се нуждае от основен ремонт: покрив и подове."}
 ];
+/* „Търсим“: търсенията на купувачите от лист „Критерии“ („Дневник на контактите“), само „Търси агентът“ = „Да“.
+   Публично: без имена, телефони, бюджети и бележки за клиента; само тип, район и изискванията към имота. */
+const WANTED_DATE="08.12.2026";
+const W=[
+ {g:"Двустайни апартаменти",items:[
+  {t:"Двустаен в Центъра",d:"От Общината към морето, тухла или ново строителство, не за ремонт"},
+  {t:"Двустаен между Бриз и Центъра",d:"Чайка, Спортна зала, Гръцка махала, Левски, Цветен, Колхозен пазар, Конфуто. С асансьор, без панел"},
+  {t:"Двустаен в Левски",d:"Около Лятно кино „Тракия“, може и за ремонт"},
+  {t:"Двустаен в Цветен или Виница",d:"Със самостоятелна спалня, може и партер"},
+  {t:"Едностаен или двустаен в Кабакум",d:"Може и в строеж"}]},
+ {g:"Тристайни апартаменти",items:[
+  {t:"Тристаен между Бриз и Центъра",d:"Чайка, Спортна зала, Гръцка махала, Левски, Цветен. С асансьор, без панел"},
+  {t:"Тристаен във Възраждане или Левски",d:"Сграда след 2010 г. с Акт 16, до 5 етаж"},
+  {t:"Тристаен около Лятно кино „Тракия“",d:"С Акт 16 и асансьор"},
+  {t:"Тристаен във Виница",d:""},
+  {t:"Тристаен във Варна",d:"Може и сграда в начален етап на строителство"}]},
+ {g:"Други жилища",items:[
+  {t:"Едностаен апартамент във Варна",d:""},
+  {t:"Апартамент около 80 м²",d:"В тухлена сграда"},
+  {t:"Къща или многостаен апартамент",d:"С три спални"}]},
+ {g:"Парцели",items:[
+  {t:"Парцел над 900 м²",d:"С път, ток и вода наблизо, за предпочитане с морска панорама. Може земеделска земя в регулация"},
+  {t:"Парцел в Тюленово или Камен бряг",d:"Над 1 000 м², с партиди за ток и вода"}]},
+ {g:"Офиси и търговски обекти",items:[
+  {t:"Офис или търговски обект до 100 м²",d:"Партер или в офис сграда, поне 3 кабинета, естествена светлина и паркиране"}]},
+ {g:"Гаражи",items:[
+  {t:"Гараж в Левски",d:"Около комплекс „Вива“"},
+  {t:"Гараж около Техническия университет",d:""}]}
+];
 const STATUS={plot:["Парцел",""],garage:["Гараж",""],ready:["Готов за живеене",""],new:["Ново строителство","new"],repair:["За ремонт","repair"]};
 const FILTERS=[["all","Всички"],["apt","Апартаменти"],["house","Къщи"],["plot","Парцели"],["garage","Гаражи"],["ready","Готови за живеене"],["new","Ново строителство"]];
 const BIZ={office:"Офиси",hotel:"Хотели",industrial:"Промишлени",venue:"Заведения",plot:"Парцели за сгради"};
@@ -307,13 +343,24 @@ const tileStyle=p=>p.photos?` photo" style="background-image:url('${img(p,1)}')`
 const title=p=>esc(p.type)+(p.other?" *":"");
 const pills=(p,biz)=>{const s=STATUS[p.status];return `<span class="pills">${biz&&p.biz?`<span class="pill">${BIZPILL[p.biz]}</span>`:""}<span class="pill ${s[1]}">${s[0]}</span>${p.finish?`<span class="pill">${esc(p.finish)}</span>`:""}</span>`};
 const priceHtml=(p,cls)=>p.price?`<span class="${cls}">${esc(p.price)}</span>`:`<span class="${cls} ask">Цена при запитване</span>`;
+function wanted(){
+  const n=W.reduce((a,x)=>a+x.items.length,0);
+  app.innerHTML=`<header><div class="htext"><span class="eyebrow">Купувачи с реален интерес · ${n} търсения</span><h1>Търсим за мои клиенти</h1></div><a class="brandlink" href="#" aria-label="Към началото"><img class="brand" src="brand/logo-small.png" alt="Ник Капитанов · имоти" width="96" height="55"></a><p class="lede">Имам купувачи, които търсят точно такива имоти. Ако продаваш подобен имот или знаеш за такъв, обади ми се или пиши във Viber.</p></header>
+  <nav class="seg" aria-label="Раздел"><a href="#">Жилища</a><a href="#biz">Бизнес</a><a href="#wanted" aria-current="page">Търсим</a></nav>
+  <p class="count">Обновено на ${WANTED_DATE}</p>
+  <div class="list">${W.map(x=>`<section class="wgroup"><h2>${esc(x.g)}</h2><ul class="witems">${x.items.map(i=>`<li><b>${esc(i.t)}</b>${i.d?`<span>${esc(i.d)}</span>`:""}</li>`).join("")}</ul><a class="wcta" href="tel:+359878760894">Имам такъв имот</a></section>`).join("")}</div>
+  <div class="cta" style="margin-top:20px;background:var(--surface);border:1px solid var(--line)">
+    <p>Продаваш имот, който прилича на някое от тези търсения? Да поговорим. Първо ще го видя лично и ще ти кажа честно дали е за моите клиенти.</p>
+    <div class="cta-btns"><a class="btn primary" href="tel:+359878760894">Обади се</a><a class="btn viber" href="viber://chat?number=%2B359878760894">Viber</a><a class="btn wa" href="https://wa.me/359878760894" target="_blank" rel="noopener">WhatsApp</a></div>
+  </div>`;
+}
 function list(){
   const biz=section==="biz",V=P.filter(p=>!p.hidden&&(biz?p.biz:inHome(p)));
   const F=biz?[["all","Всички"],...Object.entries(BIZ).filter(([k])=>V.some(p=>p.biz===k))]:FILTERS;
   if(biz&&!F.some(([k])=>k===bizFilter))bizFilter="all";
   const cur=biz?bizFilter:filter,items=V.filter(p=>biz?(bizFilter==="all"||p.biz===bizFilter):match(p));
   app.innerHTML=`<header><div class="htext"><span class="eyebrow">Варна и региона · ${V.length} ${biz?"обекта":"имота"}</span><h1>${biz?"Имоти за бизнес":"Открий своя дом"}</h1></div><a class="brandlink" href="#" aria-label="Към началото"><img class="brand" src="brand/logo-small.png" alt="Ник Капитанов · имоти" width="96" height="55"></a><p class="lede">${biz?"Офиси, хотели, производствени и търговски обекти и парцели за жилищни сгради. Докосни имот за подробности.":"Подбрани имоти за собствен дом или за отдаване под наем. Докосни имот за подробности."}</p></header>
-  <nav class="seg" aria-label="Раздел"><a href="#" ${biz?"":'aria-current="page"'}>Жилища</a><a href="#biz" ${biz?'aria-current="page"':""}>Бизнес</a></nav>
+  <nav class="seg" aria-label="Раздел"><a href="#" ${biz?"":'aria-current="page"'}>Жилища</a><a href="#biz" ${biz?'aria-current="page"':""}>Бизнес</a><a href="#wanted">Търсим</a></nav>
   <div class="chips" role="group" aria-label="Филтър">${F.map(([k,l])=>`<button class="chip" type="button" data-f="${k}" aria-pressed="${k===cur}">${l}</button>`).join("")}</div>
   <p class="count">${items.length===V.length?"Показани всички":"Показани "+items.length+" от "+V.length}</p>
   <div class="list">${items.map(p=>{const s=STATUS[p.status];return `<button class="card" type="button" data-id="${p.id}">
@@ -392,7 +439,7 @@ document.getElementById("lb-close").onclick=()=>closeLB(false);
 window.addEventListener("popstate",()=>closeLB(true));
 document.addEventListener("keydown",e=>{if(!lbOpen)return;if(e.key==="Escape")closeLB(false);if(e.key==="ArrowRight")lbn.click();if(e.key==="ArrowLeft")lbp.click()});
 window.addEventListener("resize",()=>{if(lbOpen)lbUpd()});
-function route(){const h=location.hash.slice(1),p=P.find(x=>x.id===h);if(p){if(p.biz&&!inHome(p))section="biz";detail(p)}else{section=h==="biz"?"biz":h==="about"?section:"home";list();const a=h==="about"&&document.getElementById("about");a?a.scrollIntoView():window.scrollTo(0,0)}}
+function route(){const h=location.hash.slice(1),p=P.find(x=>x.id===h);if(p){if(p.biz&&!inHome(p))section="biz";detail(p)}else if(h==="wanted"){wanted();window.scrollTo(0,0)}else{section=h==="biz"?"biz":h==="about"?section:"home";list();const a=h==="about"&&document.getElementById("about");a?a.scrollIntoView():window.scrollTo(0,0)}}
 document.getElementById("who").onclick=()=>{if(location.hash==="#about"){const a=document.getElementById("about");a&&a.scrollIntoView({behavior:"smooth"})}else location.hash="about"};
 window.addEventListener("hashchange",route);route();
 </script>

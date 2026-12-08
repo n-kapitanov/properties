@@ -17,3 +17,8 @@ Client page for Nik Kapitanov's properties. `index.html` holds everything; the p
 - The page has two sections: „Жилища“ (`#`) and „Бизнес“ (`#biz`).
 - `biz` field puts a property in the Business section: `"office"` (status „офис“) and `"plot"` (plot for an apartment building) show in both sections; `"hotel"`, `"industrial"` and `"venue"` (restaurant, café, bar) show only in „Бизнес“. Shops: ask Nik.
 - Garages and parking spaces: `kind:"garage", status:"garage"` (filter „Гаражи“).
+
+## „Търсим“ (`#wanted`)
+- Third section next to „Жилища“ and „Бизнес“: what Nik's buyers are looking for, with a call to sellers to get in touch. Data is `const W=[...]` (groups with items `{t,d}`) and `WANTED_DATE` in `index.html`.
+- Source: sheet „Критерии“ in „Дневник на контактите“, only rows with „Търси агентът“ = „Да“. Similar searches are merged.
+- Public page: no client names, phones, budgets or notes about the client. Only property type, area and requirements for the property. Not updated automatically; change by hand when buyers change.
