@@ -18,6 +18,7 @@ Client page for Nik Kapitanov's properties. `index.html` holds everything; the p
 - `biz` field puts a property in the Business section: `"office"` (status „офис“) and `"plot"` (plot for an apartment building) show in both sections; `"hotel"`, `"industrial"` and `"venue"` (restaurant, café, bar) show only in „Бизнес“. Shops: ask Nik.
 - Garages and parking spaces: `kind:"garage", status:"garage"` (filter „Гаражи“).
 - Industrial and other business premises ready for use: `status:"work"` (label „Готов за работа“), `kind:"biz"`.
+- Prices carry no VAT note, except rents of business properties without VAT: `price:"1 900 €/месец без ДДС"` (e.g. 045, „Правила“ §8). Do not remove it.
 
 ## „Търсим“ (`#wanted`)
 - Third section next to „Жилища“ and „Бизнес“: what Nik's buyers are looking for, with a call to sellers to get in touch. Data is `const W=[...]` (groups with items `{t,d}`) and `WANTED_DATE` in `index.html`.
