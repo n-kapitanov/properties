@@ -15,7 +15,9 @@ Share link format: https://n-kapitanov.github.io/properties/NNN/
 
 Run it after any property is added, removed or changed (price, title, cover):
     python3 tools/build_share_pages.py
-Pages of properties no longer in the list are deleted.
+Pages of properties no longer in the list are deleted. A property with
+hidden:true gets a neutral page (site preview, no photo or price) that goes to
+the main list.
 """
 import html
 import pathlib
@@ -56,6 +58,7 @@ def read_properties():
             "place": field(block, "place"),
             "area": field(block, "area"),
             "price": field(block, "price"),
+            "hidden": "hidden:true" in block.split("facts:")[0],
         })
     return props
 
@@ -115,15 +118,52 @@ def page(p, has_image):
 """
 
 
+def hidden_page(p):
+    """A hidden property (offer withdrawn, sold or under contract) shows
+    nothing about itself: the share link gets the site's own preview and goes
+    to the main list. Removing hidden:true brings the real page back."""
+    url = f"{BASE}{p['no']}/"
+    return f"""<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Купи имот с Ник</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Купи имот с Ник">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="Купи имот с Ник">
+<meta property="og:image" content="{BASE}brand/og-image.jpg">
+<meta property="og:locale" content="bg_BG">
+<link rel="icon" type="image/png" href="../brand/favicon.png">
+<meta http-equiv="refresh" content="0; url=../">
+<script>location.replace("../");</script>
+</head>
+<body style="font-family:system-ui,sans-serif;padding:24px">
+<p><a href="../">Купи имот с Ник</a></p>
+</body>
+</html>
+"""
+
+
 def main():
     props = read_properties()
     keep = set()
     for p in props:
-        has_image = make_og_image(p["no"]) is not None
         d = ROOT / p["no"]
         d.mkdir(exist_ok=True)
-        (d / "index.html").write_text(page(p, has_image), encoding="utf-8")
         keep.add(p["no"])
+        if p["hidden"]:
+            og = ROOT / "images" / p["no"] / "og.jpg"
+            if og.exists():
+                og.unlink()
+            (d / "index.html").write_text(hidden_page(p), encoding="utf-8")
+            print(f"{p['no']}  hidden: neutral page, goes to the main list")
+            continue
+        has_image = make_og_image(p["no"]) is not None
+        (d / "index.html").write_text(page(p, has_image), encoding="utf-8")
         print(f"{p['no']}  {BASE}{p['no']}/  {'cover' if has_image else 'NO COVER, logo used'}")
     for d in ROOT.iterdir():
         if d.is_dir() and re.fullmatch(r"\d{3}", d.name) and d.name not in keep:

@@ -9,7 +9,7 @@ Client page for Nik Kapitanov's properties. `index.html` holds everything; the p
 - Do not edit `NNN/index.html` or `og.jpg` by hand.
 
 ## Hidden properties (offer withdrawn or sold)
-- Never delete a property from `P`. Add `hidden:true` to its entry instead: it disappears from the public list and the count, but its data, photos and the `/NNN/` share page stay, so Nik can bring it back by removing the flag.
+- Never delete a property from `P`. Add `hidden:true` to its entry instead: it disappears from the public list and the count, `#pNNN` no longer opens it, and its `/NNN/` share page shows only the site preview (no photo, no price) and goes to the main list. Its data and photos stay, so Nik can bring it back by removing the flag and rerunning `tools/build_share_pages.py`.
 - The daily import task "Внасяне на имоти от era.bg" checks each property's era.bg listing (link in its „Данни“ doc) and sets or clears `hidden:true`.
 - `hold:true` (always together with `hidden:true`) means Nik hid the property by hand (e.g. under preliminary contract; the era.bg listing may come back only for the bank valuation). No automatic task may remove `hidden:true` or `hold:true` from such an entry, even if its era.bg listing is active again. Only Nik decides; report it instead.
 
@@ -17,6 +17,7 @@ Client page for Nik Kapitanov's properties. `index.html` holds everything; the p
 - The page has two sections: „Жилища“ (`#`) and „Бизнес“ (`#biz`).
 - `biz` field puts a property in the Business section: `"office"` (status „офис“) and `"plot"` (plot for an apartment building) show in both sections; `"hotel"`, `"industrial"` and `"venue"` (restaurant, café, bar) show only in „Бизнес“. Shops: ask Nik.
 - Garages and parking spaces: `kind:"garage", status:"garage"` (filter „Гаражи“).
+- Industrial and other business premises ready for use: `status:"work"` (label „Готов за работа“), `kind:"biz"`.
 
 ## „Търсим“ (`#wanted`)
 - Third section next to „Жилища“ and „Бизнес“: what Nik's buyers are looking for, with a call to sellers to get in touch. Data is `const W=[...]` (groups with items `{t,d}`) and `WANTED_DATE` in `index.html`.
