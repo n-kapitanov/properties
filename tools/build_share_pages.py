@@ -59,6 +59,7 @@ def read_properties():
             "area": field(block, "area"),
             "price": field(block, "price"),
             "hidden": "hidden:true" in block.split("facts:")[0],
+            "key": field(block.split("facts:")[0], "key"),
         })
     return props
 
@@ -81,20 +82,22 @@ def make_og_image(no):
     return out
 
 
-def page(p, has_image):
+def page(p, has_image, key=""):
     e = lambda s: html.escape(s, quote=True)
     title = f"{p['type']} · {p['short']}" if p["short"] else p["type"]
     bits = [x for x in (p["price"], p["area"], p["place"]) if x]
     desc = " · ".join(bits) + f". Ник Капитанов, ЕРА Вива, {PHONE}."
-    url = f"{BASE}{p['no']}/"
-    target = f"../#{p['id']}"
+    slug = f"{p['no']}-{key}" if key else p["no"]
+    url = f"{BASE}{slug}/"
+    target = f"../#{p['id']}-{key}" if key else f"../#{p['id']}"
     img = f"{BASE}images/{p['no']}/og.jpg" if has_image else f"{BASE}brand/og-image.jpg"
+    robots = '\n<meta name="robots" content="noindex">' if key else ""
     return f"""<!doctype html>
 <html lang="bg">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)}</title>
+<title>{e(title)}</title>{robots}
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{e(url)}">
 <meta property="og:type" content="website">
@@ -156,18 +159,30 @@ def main():
         d.mkdir(exist_ok=True)
         keep.add(p["no"])
         if p["hidden"]:
-            og = ROOT / "images" / p["no"] / "og.jpg"
-            if og.exists():
-                og.unlink()
             (d / "index.html").write_text(hidden_page(p), encoding="utf-8")
             print(f"{p['no']}  hidden: neutral page, goes to the main list")
+            og = ROOT / "images" / p["no"] / "og.jpg"
+            if p["key"]:
+                # private link: full preview, not in the list, opens only with the key
+                slug = f"{p['no']}-{p['key']}"
+                pd = ROOT / slug
+                pd.mkdir(exist_ok=True)
+                keep.add(slug)
+                has_image = make_og_image(p["no"]) is not None
+                (pd / "index.html").write_text(page(p, has_image, p["key"]), encoding="utf-8")
+                print(f"{p['no']}  private link: {BASE}{slug}/")
+            elif og.exists():
+                og.unlink()
             continue
         has_image = make_og_image(p["no"]) is not None
         (d / "index.html").write_text(page(p, has_image), encoding="utf-8")
         print(f"{p['no']}  {BASE}{p['no']}/  {'cover' if has_image else 'NO COVER, logo used'}")
     for d in ROOT.iterdir():
-        if d.is_dir() and re.fullmatch(r"\d{3}", d.name) and d.name not in keep:
+        if d.is_dir() and re.fullmatch(r"\d{3}(-[a-z0-9]+)?", d.name) and d.name not in keep:
             shutil.rmtree(d)
+            if "-" in d.name:
+                print(f"{d.name}  private link removed")
+                continue
             og = ROOT / "images" / d.name / "og.jpg"
             if og.exists():
                 og.unlink()

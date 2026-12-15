@@ -312,7 +312,7 @@ const P=[
   facts:[["Дневна с кухня","23,4 м²"],["Спални","11,2 и 10,9 м²"],["Баня","1, с тоалетна"],["Килер","0,9 м²"],["Тераса","6,5 м²"],["Застроена","74,06 м²"],["С общите части","89,23 м²"],["Етаж","2 от 17"],["Асансьори","3"],["Завършване","2026"],["Състояние","БДС"],["Паркомясто","Възможно, подземно"]],
   pts:["На 3 минути пеша от Морската градина и Делфинариума","Сграда с фасада от естествен камък, 2 стълбища и 3 асансьора"],
   note:"Обектът е със статут на офис. Преди решение провери с мен условията за банков кредит и адресна регистрация."},
- {id:"p012",no:"012",hidden:true,hold:true,photos:4,short:"Лазур",kind:"plot",type:"Парцел с панорама към езерото",rooms:"765 м²",place:"вз. Лазур, Варна",area:"765 м²",price:"47 000 €",priceNote:"61 €/м²",status:"plot",
+ {id:"p012",no:"012",hidden:true,hold:true,key:"r53xlx",photos:4,short:"Лазур",kind:"plot",type:"Парцел с панорама към езерото",rooms:"765 м²",place:"вз. Лазур, Варна",area:"765 м²",price:"47 000 €",priceNote:"61 €/м²",status:"plot",
   facts:[["Площ","765 м²"],["Гледка","панорама почти 180°"],["Разположение","втора линия от езерото"],["Терен","равен, правилна форма"],["Ток","договор за присъединяване"],["Вода","договор с водната кооперация"],["Разрешение за строеж","издадено, изтекло"],["Изложение","слънчево"]],
   pts:["Панорама към Варна и езерото","За семейна къща или вила","Магазини, училище и градски транспорт наблизо"],
   note:null},
@@ -491,7 +491,7 @@ document.getElementById("lb-close").onclick=()=>closeLB(false);
 window.addEventListener("popstate",()=>closeLB(true));
 document.addEventListener("keydown",e=>{if(!lbOpen)return;if(e.key==="Escape")closeLB(false);if(e.key==="ArrowRight")lbn.click();if(e.key==="ArrowLeft")lbp.click()});
 window.addEventListener("resize",()=>{if(lbOpen)lbUpd()});
-function route(){const h=location.hash.slice(1),p=P.find(x=>x.id===h&&!x.hidden);if(p){if(p.biz&&!inHome(p))section="biz";detail(p)}else if(h==="wanted"){wanted();window.scrollTo(0,0)}else{section=h==="biz"?"biz":h==="about"?section:"home";list();const a=h==="about"&&document.getElementById("about");a?a.scrollIntoView():window.scrollTo(0,0)}}
+function route(){const h=location.hash.slice(1),p=P.find(x=>(x.id===h&&!x.hidden)||(x.key&&h===x.id+"-"+x.key));if(p){if(p.biz&&!inHome(p))section="biz";detail(p)}else if(h==="wanted"){wanted();window.scrollTo(0,0)}else{section=h==="biz"?"biz":h==="about"?section:"home";list();const a=h==="about"&&document.getElementById("about");a?a.scrollIntoView():window.scrollTo(0,0)}}
 document.getElementById("who").onclick=()=>{if(location.hash==="#about"){const a=document.getElementById("about");a&&a.scrollIntoView({behavior:"smooth"})}else location.hash="about"};
 window.addEventListener("hashchange",route);route();
 </script>

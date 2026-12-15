@@ -13,6 +13,8 @@ Client page for Nik Kapitanov's properties. `index.html` holds everything; the p
 - The daily import task "Внасяне на имоти от era.bg" checks each property's era.bg listing (link in its „Данни“ doc) and sets or clears `hidden:true`.
 - `hold:true` (always together with `hidden:true`) means Nik hid the property by hand (e.g. under preliminary contract; the era.bg listing may come back only for the bank valuation). No automatic task may remove `hidden:true` or `hold:true` from such an entry, even if its era.bg listing is active again. Only Nik decides; report it instead.
 
+- `key:"xxxxxx"` (only with `hidden:true`) gives a hidden property a private link for chosen clients: `https://n-kapitanov.github.io/properties/NNN-xxxxxx/` (full preview with photo and price, `noindex`), which opens `#pNNN-xxxxxx`. The property stays out of the list, and `#pNNN` and `/NNN/` stay closed. Add a key only when Nik asks; remove it to close the private link. Keep the key when hiding or showing the property again.
+
 ## Sections and kinds
 - The page has two sections: „Жилища“ (`#`) and „Бизнес“ (`#biz`).
 - `biz` field puts a property in the Business section: `"office"` (status „офис“) and `"plot"` (plot for an apartment building) show in both sections; `"hotel"`, `"industrial"` and `"venue"` (restaurant, café, bar) show only in „Бизнес“. Shops: ask Nik.
